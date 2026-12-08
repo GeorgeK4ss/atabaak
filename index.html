@@ -99,7 +99,8 @@
     .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center}
     .kicker{color:var(--brand-2);font-weight:800;font-size:13px;margin-bottom:6px;letter-spacing:.3px}
     h1.title{font-size:34px;line-height:1.25;margin:0 0 12px;font-weight:800;color:var(--text)}
-    .subtitle{font-size:16.5px;color:#4b5565;margin:0 0 16px}
+    h2.lead-line{font-size:20px;line-height:1.45;margin:0;font-weight:800;color:var(--text)}
+    .hero-image{display:block;width:100%;max-width:420px;height:auto;margin:22px auto 0;border-radius:18px;box-shadow:0 8px 24px rgba(10,41,80,.1)}
     .checks{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0 0;padding-right:0}
     .checks li{list-style:none;background:#fff;border:1px solid #e8eef8;border-radius:12px;padding:8px 10px;font-weight:700;text-align:right}
 
@@ -145,6 +146,7 @@
     @media (max-width:600px){
       .brand img{height:44px;max-width:140px}
       h1.title{font-size:26px;line-height:1.25}
+      h2.lead-line{font-size:18px}
       .btn{width:100%}
       .carousel-slides{height:300px}
       .carousel-btn{font-size:18px;padding:8px 12px}
@@ -158,71 +160,31 @@
   .id-modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;z-index:1000;padding:20px}
   .id-modal.show{display:flex}
   .id-modal-content{background:#fff;border-radius:18px;padding:32px 24px;max-width:480px;width:100%;text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.3)}
-  .id-modal h3{margin:0 0 16px;font-size:22px;color:var(--brand)}
+  .id-modal .id-title{margin:0 0 16px;font-size:22px;font-weight:800;color:var(--brand)}
   .id-modal p{margin:0 0 24px;font-size:17px;line-height:1.6;color:var(--text)}
-  .id-modal-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  .id-modal-buttons .btn{min-width:120px}
+    .id-modal-buttons{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+    .id-modal-buttons .btn{min-width:120px}
+
+    .form-actions{display:flex;gap:12px;align-items:flex-start;margin-top:14px;flex-wrap:wrap}
+    .privacy-note{margin:0;flex:1 1 240px;font-size:13px;line-height:1.65;color:#4b5565;font-weight:400}
+    .privacy-gap{font-weight:700;text-decoration:underline dotted;text-underline-offset:3px}
   </style>
 </head>
 <body>
-  <!-- WhatsApp quick action -->
-  <a class="wa-float" href="https://wa.me/972552896373?text=%D8%A7%D8%B1%D9%8A%D8%AF%20%D9%81%D8%AD%D8%B5%D8%A7%D9%8B%20%D9%85%D8%AC%D8%A7%D9%86%D9%8A%D8%A7%D9%8B%20%D9%84%D8%A7%D8%B3%D8%AA%D8%B1%D8%AC%D8%A7%D8%B9%20%D8%A7%D9%84%D8%B6%D8%B1%D8%A7%D8%A6%D8%A8%20%D9%88%D8%B3%D8%AD%D8%A8%20%D8%A7%D9%84%D8%AA%D9%88%D9%81%D9%8A%D8%B1%D8%A7%D8%AA" target="_blank">💬 واتساب</a>
-
   <header>
     <div class="container nav">
       <div class="brand">
         <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/All-03-+no+bg.svg" alt="اتعابك+" />
       </div>
-
     </div>
-
   </header>
 
   <section class="hero">
-    <div class="container hero-grid">
-      <div>
-        <div class="kicker">استرجاع ضرائب • سحب توفيرات</div>
-        <h1 class="title">مصرياتك مش لازم تضلَّها عند شركة التأمين.</h1>
-        <p class="subtitle">إذا اشتغلت بأكثر من محل، أو خلصت شغل — منفحص لك مجاناً إمكانية سحب التوفيرَات واتعابك <b>بأقل نسبة ممكنة</b>.</p>
-        <ul class="checks">
-          <li>استرجاع ضرائب للموظفين اللي اشتغلوا بأكثر من محل</li>
-          <li>سحب صناديق: קרן פנסיה / קופות גמל / קרן השתלמות</li>
-          <li>سحب توفيرات الأولاد بعد 18</li>
-        </ul>
-        <div class="highlight-box" style="margin:16px 0;background:linear-gradient(135deg,#19c37d,#0f7ac9);color:#fff;padding:14px 18px;border-radius:12px;text-align:center;font-weight:700;font-size:15px;box-shadow:0 4px 16px rgba(25,195,125,.25)">
-          💰 سحب أتعاب بـ 0 ضرائب أو بأقل نسبة ممكنة! 
-        </div>
-        <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
-          <a class="btn btn-primary" href="#lead">ابدأ الفحص الآن</a>
-          <a class="btn btn-ghost" href="https://wa.me/972552896373" target="_blank">سؤال سريع عبر واتساب</a>
-        </div>
-      </div>
-      <div class="carousel-container">
-        <div class="carousel">
-          <div class="carousel-slides">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post1.jpg" alt="نتائج استرجاع الضرائب 1" class="carousel-slide active">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post2.jpg" alt="نتائج استرجاع الضرائب 2" class="carousel-slide">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post3.jpg" alt="نتائج استرجاع الضرائب 3" class="carousel-slide">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post4.jpg" alt="نتائج استرجاع الضرائب 4" class="carousel-slide">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post5.jpg" alt="نتائج استرجاع الضرائب 5" class="carousel-slide">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post6.jpg" alt="نتائج استرجاع الضرائب 6" class="carousel-slide">
-            <img src="https://irp.cdn-website.com/a23be82c/dms3rep/multi/Results+-+Post10.png" alt="نتائج استرجاع الضرائب 7" class="carousel-slide">
-          </div>
-          <button class="carousel-btn prev-btn" onclick="changeSlide(-1)">‹</button>
-          <button class="carousel-btn next-btn" onclick="changeSlide(1)">›</button>
-          <div class="carousel-dots">
-            <span class="dot active" onclick="currentSlide(1)"></span>
-            <span class="dot" onclick="currentSlide(2)"></span>
-            <span class="dot" onclick="currentSlide(3)"></span>
-            <span class="dot" onclick="currentSlide(4)"></span>
-            <span class="dot" onclick="currentSlide(5)"></span>
-            <span class="dot" onclick="currentSlide(6)"></span>
-            <span class="dot" onclick="currentSlide(7)"></span>
-          </div>
-        </div>
-      </div>
+    <div class="container">
+      <h1 class="title">مصرياتك مش لازم تضلَّها عند شركة التأمين.</h1>
+      <h2 class="lead-line">إذا اشتغلت بأكثر من محل، أو خلصت شغل — منفحص لك مجاناً إمكانية سحب التوفيرَات واتعابك بأقل نسبة ممكنة.</h2>
+      <img class="hero-image" src="Social/2026-12-06-customer-result/customer-result-17392.png" alt="رسالة من زبون عن سحب 17,392.10 شيكل">
     </div>
-
   </section>
 
   <!-- Lead Form (Zapier) -->
@@ -232,11 +194,10 @@
       <form id="leadForm" dir="rtl">
         <div style="display:grid;grid-template-columns:1fr;gap:12px">
           <input type="text" name="name" placeholder="الاسم الكامل" required>
-          <input type="tel"  name="phone" placeholder="رقم الهاتف: +972552896373" required style="direction:rtl;text-align:right">
-          <input type="text" name="id_number" placeholder="رقم الهوية" required>
-          <input type="text" name="city" placeholder="المدينة" />
+          <input type="tel"  name="phone" placeholder="رقم الهاتف" required style="direction:rtl;text-align:right">
+          <input type="text" name="id_number" placeholder="رقم الهوية" required inputmode="numeric" autocomplete="off">
+          <input type="text" name="city" placeholder="المدينة">
         </div>
-        <textarea name="message" placeholder="اكتب رسالتك" style="margin-top:12px;min-height:100px"></textarea>
         
         <!-- optional tracking -->
         <input type="hidden" name="page" id="page">
@@ -246,8 +207,9 @@
         <!-- honeypot (spam trap) -->
         <input type="text" name="website" tabindex="-1" autocomplete="off" class="hp-input">
 
-        <div style="display:flex;gap:12px;align-items:center;margin-top:14px;flex-wrap:wrap">
+        <div class="form-actions">
           <button type="submit" class="btn btn-primary">📩 أرسل</button>
+          <p class="privacy-note">بنطلب الاسم، رقم الهاتف، رقم الهوية، والمدينة عشان نتواصل معك بخصوص الفحص المجاني لاسترجاع الضرائب وسحب التوفيرات. بنسأل كمان إذا عندك هوية زرقاء (إسرائيلية)، وإذا كان الجواب لا ما بنبعت الطلب. بتوصل المعلومات عبر Zapier إلى <span class="privacy-gap">[الجهة التي تستلم الطلب]</span> عشان يتواصلوا معك لنفس الغرض. إذا ما زوّدتنا بالاسم أو الهاتف أو رقم الهوية، ما بنقدر نبعت الطلب ولا نرجعلك. المدينة اختيارية. المسؤول عن البيانات: <span class="privacy-gap">[الاسم القانوني للمسؤول]</span>. لطلب الاطلاع على معلوماتك أو تصحيحها: <span class="privacy-gap">[بريد أو هاتف طلبات الخصوصية]</span>. مع الطلب بينرسل كمان رابط الصفحة، ومصدر الحملة الإعلانية إذا وصلت من إعلان، ووقت الإرسال، ونوع المتصفح، والصفحة اللي جيت منها.</p>
         </div>
         <p id="leadStatus" style="display:none;margin-top:.5rem;"></p>
       </form>
@@ -257,10 +219,6 @@
   <footer>
     <div class="container" style="display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap">
       <div>© اتعابك + — كل الحقوق محفوظة</div>
-      <div style="display:flex;gap:12px">
-        <a href="#">سياسة الخصوصية</a>
-        <a href="#">الشروط</a>
-      </div>
     </div>
   </footer>
 
@@ -428,43 +386,6 @@
       };
     });
 
-    // Carousel functionality
-    let currentSlideIndex = 0;
-    const slides = document.querySelectorAll('.carousel-slide');
-    const dots = document.querySelectorAll('.dot');
-
-    function showSlide(index) {
-      // Remove active class from all slides and dots
-      slides.forEach(slide => slide.classList.remove('active'));
-      dots.forEach(dot => dot.classList.remove('active'));
-      
-      // Add active class to current slide and dot
-      slides[index].classList.add('active');
-      dots[index].classList.add('active');
-    }
-
-    function changeSlide(direction) {
-      currentSlideIndex += direction;
-      
-      if (currentSlideIndex >= slides.length) {
-        currentSlideIndex = 0;
-      } else if (currentSlideIndex < 0) {
-        currentSlideIndex = slides.length - 1;
-      }
-      
-      showSlide(currentSlideIndex);
-    }
-
-    function currentSlide(index) {
-      currentSlideIndex = index - 1;
-      showSlide(currentSlideIndex);
-    }
-
-    // Auto slide every 4 seconds
-    setInterval(() => {
-      changeSlide(1);
-    }, 4000);
-
     // Ensure initial scroll isn't shifted horizontally in RTL
     window.addEventListener('load', function(){ document.documentElement.scrollLeft = 0; document.body.scrollLeft = 0; });
     // Smooth scroll fallback for older Safari/iOS
@@ -485,7 +406,7 @@
   <!-- ID Verification Modal -->
   <div class="id-modal" id="idModal">
     <div class="id-modal-content">
-      <h3>🔵 تأكيد الهوية</h3>
+      <p class="id-title">تأكيد الهوية</p>
       <p>هل أنت صاحب هوية زرقاء (إسرائيلية)؟</p>
       <div class="id-modal-buttons">
         <button class="btn btn-primary" id="idYes">نعم</button>
