@@ -207,7 +207,7 @@
 
         <div class="form-actions">
           <button type="submit" class="btn btn-primary">📩 أرسل</button>
-          <p class="privacy-note">بنطلب الاسم، رقم الهاتف، رقم الهوية، والمدينة عشان نتواصل معك بخصوص الفحص المجاني لاسترجاع الضرائب وسحب التوفيرات. بنسأل كمان إذا عندك هوية زرقاء (إسرائيلية)، وإذا كان الجواب لا ما بنبعت الطلب. بتوصل المعلومات عبر Zapier إلى <span class="privacy-gap">[الجهة التي تستلم الطلب]</span> عشان يتواصلوا معك لنفس الغرض. إذا ما زوّدتنا بالاسم أو الهاتف أو رقم الهوية، ما بنقدر نبعت الطلب ولا نرجعلك. المدينة اختيارية. المسؤول عن البيانات: <span class="privacy-gap">[الاسم القانوني للمسؤول]</span>. لطلب الاطلاع على معلوماتك أو تصحيحها: <span class="privacy-gap">[بريد أو هاتف طلبات الخصوصية]</span>. مع الطلب بينرسل كمان رابط الصفحة، ومصدر الحملة الإعلانية إذا وصلت من إعلان، ووقت الإرسال، ونوع المتصفح، والصفحة اللي جيت منها.</p>
+          <p class="privacy-note">بنطلب الاسم، رقم الهاتف، رقم الهوية، والمدينة عشان نتواصل معك بخصوص الفحص المجاني لاسترجاع الضرائب وسحب التوفيرات. بنسأل كمان إذا عندك هوية زرقاء (إسرائيلية)، وإذا كان الجواب لا ما بنبعت الطلب. بتوصل المعلومات إلى نظام LeadLink الخاص باتعابك+ عشان يتواصلوا معك لنفس الغرض. إذا ما زوّدتنا بالاسم أو الهاتف أو رقم الهوية، ما بنقدر نبعت الطلب ولا نرجعلك. المدينة اختيارية. المسؤول عن البيانات: <span class="privacy-gap">[الاسم القانوني للمسؤول]</span>. لطلب الاطلاع على معلوماتك أو تصحيحها: <span class="privacy-gap">[بريد أو هاتف طلبات الخصوصية]</span>. مع الطلب بينرسل كمان رابط الصفحة، ومصدر الحملة الإعلانية إذا وصلت من إعلان، ووقت الإرسال، ونوع المتصفح، والصفحة اللي جيت منها.</p>
         </div>
         <p id="leadStatus" style="display:none;margin-top:.5rem;"></p>
       </form>
@@ -237,96 +237,26 @@
       const prevText = submitBtn ? submitBtn.textContent : '';
       if(submitBtn){ submitBtn.disabled = true; submitBtn.textContent = '… جارٍ الإرسال'; }
 
-      // enrich data with additional info
       data.timestamp = new Date().toISOString();
       data.user_agent = navigator.userAgent;
       data.referrer = document.referrer;
       data.page_title = document.title;
-      
-      console.log('Attempting to send data:', data);
-
-      const URL = 'https://hooks.zapier.com/hooks/catch/21315317/uh0biyg/';
-
-      const postJSON = () => fetch(URL, { method:'POST', headers:{'Content-Type':'application/json','Accept':'application/json'}, body: JSON.stringify(data) });
-      const postForm = () => fetch(URL, { method:'POST', headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'}, body: new URLSearchParams(data).toString() });
-      const postBeacon = () => {
-        try{
-          const blob = new Blob([JSON.stringify(data)], {type:'text/plain'});
-          return navigator.sendBeacon(URL, blob);
-        }catch(e){ return false; }
-      };
-      const postFormSubmit = () => {
-        try{
-          const f = document.createElement('form');
-          f.action = URL; f.method = 'POST'; f.target = '_blank'; f.style.display = 'none';
-          for(const [k,v] of Object.entries(data)){
-            const i = document.createElement('input'); i.type='hidden'; i.name=k; i.value=v; f.appendChild(i);
-          }
-          document.body.appendChild(f); f.submit(); setTimeout(()=>f.remove(), 1000);
-          return true;
-        }catch(e){ return false; }
-      };
+      delete data.website;
 
       try {
-        // 1) Try JSON first (preferred)
-        console.log('Trying JSON method...');
-        try {
-          const r1 = await postJSON();
-          console.log('JSON response:', r1);
-          if(r1 && r1.ok){
-            console.log('JSON success!');
-            statusEl.textContent='✅ تم الإرسال بنجاح! (JSON)';
-            statusEl.style.display='block';
-            form.reset();
-            return;
-          }
-        } catch(jsonError) {
-          console.log('JSON method failed (likely CORS):', jsonError.message);
-        }
-
-        // 2) Try Form-encoded
-        console.log('Trying Form-encoded method...');
-        try {
-          const r2 = await postForm();
-          console.log('Form response:', r2);
-          if(r2 && r2.ok){
-            console.log('Form-encoded success!');
-            statusEl.textContent='✅ تم الإرسال بنجاح! (Form)';
-            statusEl.style.display='block';
-            form.reset();
-            return;
-          }
-        } catch(formError) {
-          console.log('Form-encoded method failed (likely CORS):', formError.message);
-        }
-
-        // 3) Try Beacon (no CORS issues)
-        console.log('Trying Beacon method...');
-        const bOk = postBeacon();
-        if(bOk){
-          console.log('Beacon sent successfully');
-          statusEl.textContent='✅ تم الإرسال (Beacon). راجع Zapier History للتأكد.';
-          statusEl.style.display='block';
-          form.reset();
-          return;
-        }
-
-        // 4) HTML form submit fallback (no CORS issues)
-        console.log('Trying HTML form submit fallback...');
-        const fsOk = postFormSubmit();
-        if(fsOk){
-          console.log('Form submit method executed');
-          statusEl.textContent='✅ تم الإرسال عبر النموذج التقليدي (فتح نافذة جديدة).';
-          statusEl.style.display='block';
-          form.reset();
-          return;
-        }
-
-        statusEl.innerHTML = '❌ تعذر الإرسال عبر جميع الطرق.<br><small>للاختبار من localhost: تحقق من Zapier Task History أو ارفع الموقع على domain حقيقي.</small>';
+        const response = await fetch('https://atabaak-leads.onrender.com/api/lead', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data)
+        });
+        if (!response.ok) throw new Error('Lead request failed');
+        statusEl.style.color = '';
+        statusEl.textContent = '✅ تم الإرسال بنجاح';
         statusEl.style.display = 'block';
-      } catch(e){
-        console.error('Send error', e);
-        statusEl.innerHTML = '❌ فشل الاتصال (CORS Policy).<br><small>هذا طبيعي عند الاختبار من localhost. الموقع سيعمل بشكل طبيعي على domain حقيقي.</small>';
+        form.reset();
+      } catch (e) {
+        statusEl.style.color = '#e74c3c';
+        statusEl.textContent = '❌ تعذر الإرسال. حاول مرة أخرى.';
         statusEl.style.display = 'block';
       } finally {
         if(submitBtn){ submitBtn.disabled = false; submitBtn.textContent = prevText; }

@@ -1,0 +1,7 @@
+{
+  "name": "atabaak",
+  "private": true,
+  "scripts": {
+    "start": "node server.js"
+  }
+}
